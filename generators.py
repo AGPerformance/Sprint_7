@@ -1,17 +1,11 @@
 from faker import Faker
 
+
 fake = Faker()
 
 
-def generate_fake_courier():
-    return {
-        "login": fake.user_name(),
-        "password": fake.password(length=10),
-        "firstName": fake.first_name()
-    }
-
-
 def generate_order_data():
+    
     return {
         "firstName": fake.first_name(),
         "lastName": fake.last_name(),
@@ -23,3 +17,10 @@ def generate_order_data():
         "comment": fake.text(max_nb_chars=100),
         "color": []
     }
+
+
+def generate_order_with_modified_field(key, value):
+    
+    body = generate_order_data()
+    body[key] = value
+    return body
